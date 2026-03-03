@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可爱贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heart"></i> 可爱贪吃蛇 <i class="fas fa-heart"></i></h1>
+            <p class="subtitle">吃掉所有水果，不要让小蛇撞到自己哦！</p>
+        </header>
+
+        <main>
+            <div class="game-area">
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-label">得分</span>
+                        <span id="score" class="score-value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">最高分</span>
+                        <span id="high-score" class="score-value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">长度</span>
+                        <span id="length" class="score-value">3</span>
+                    </div>
+                </div>
+
+                <div class="canvas-container">
+                    <canvas id="gameCanvas" width="600" height="600"></canvas>
+                    <div class="controls-hint">
+                        <p><i class="fas fa-arrow-up"></i> <i class="fas fa-arrow-down"></i> <i class="fas fa-arrow-left"></i> <i class="fas fa-arrow-right"></i> 使用方向键控制</p>
+                        <p>空格键 暂停/继续</p>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> 开始游戏
+                    </button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-pause"></i> 暂停
+                    </button>
+                    <button id="resetBtn" class="btn btn-warning">
+                        <i class="fas fa-redo"></i> 重新开始
+                    </button>
+                    <button id="helpBtn" class="btn btn-info">
+                        <i class="fas fa-question-circle"></i> 帮助
+                    </button>
+                </div>
+
+                <div class="instructions">
+                    <h3><i class="fas fa-lightbulb"></i> 游戏说明</h3>
+                    <ul>
+                        <li>控制粉色小蛇吃掉随机出现的水果</li>
+                        <li>每吃一个水果得10分，小蛇长度增加</li>
+                        <li>撞到墙壁或自己的身体游戏立即结束</li>
+                        <li>尽量获得更高的分数！</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="fruit-gallery">
+                <h3><i class="fas fa-apple-alt"></i> 可爱水果</h3>
+                <div class="fruits">
+                    <div class="fruit-icon" style="background-color: #FF6B8B;">🍓</div>
+                    <div class="fruit-icon" style="background-color: #FFD166;">🍌</div>
+                    <div class="fruit-icon" style="background-color: #06D6A0;">🍏</div>
+                    <div class="fruit-icon" style="background-color: #118AB2;">🍇</div>
+                    <div class="fruit-icon" style="background-color: #EF476F;">🍎</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>设计精美可爱的贪吃蛇游戏 | 使用 HTML5 Canvas & JavaScript</p>
+            <p class="love">Made with <i class="fas fa-heart" style="color: #FF6B8B;"></i> for fun!</p>
+        </footer>
+    </div>
+
+    <!-- 帮助模态框 -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-question-circle"></i> 游戏帮助</h2>
+            <div class="modal-body">
+                <p>欢迎来到可爱贪吃蛇游戏！</p>
+                <p><strong>游戏目标：</strong>控制小蛇吃掉尽可能多的水果，获得高分。</p>
+                <p><strong>控制方式：</strong></p>
+                <ul>
+                    <li>键盘方向键（↑ ↓ ← →）控制小蛇移动方向</li>
+                    <li>空格键：暂停/继续游戏</li>
+                    <li>开始游戏：点击"开始游戏"按钮</li>
+                    <li>重新开始：点击"重新开始"按钮重置游戏</li>
+                </ul>
+                <p><strong>游戏规则：</strong></p>
+                <ul>
+                    <li>小蛇不能撞到墙壁或自己的身体（碰撞立即结束游戏）</li>
+                    <li>每吃一个水果得10分，小蛇长度增加1</li>
+                    <li>游戏速度会随着分数增加而略微提升</li>
+                </ul>
+                <p>祝你游戏愉快！</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
